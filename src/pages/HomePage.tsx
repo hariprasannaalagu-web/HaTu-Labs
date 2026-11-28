@@ -51,10 +51,18 @@ export function HomePage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  to="/services/gtm-as-a-service"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#F26A21] hover:bg-[#DC5812] rounded-md transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>GTM as a Service</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
                 <button
                   type="button"
                   onClick={scrollToProducts}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#F26A21] hover:bg-[#DC5812] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#171717] hover:bg-[#333333] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Explore Our Products</span>
                   <ArrowRight className="w-4 h-4" />
@@ -62,7 +70,7 @@ export function HomePage() {
 
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#171717] bg-white border border-[#D4D4CE] hover:border-[#171717] rounded-md transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#171717] bg-white border border-[#D4D4CE] hover:border-[#171717] rounded-md transition-colors whitespace-nowrap shrink-0"
                 >
                   Talk to Our Team
                 </Link>
