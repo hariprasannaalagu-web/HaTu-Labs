@@ -2,15 +2,26 @@ import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../../lib/router';
 
-type PreviewTab = 'food' | 'stitch' | 'gtm';
+type PreviewTab = 'gtm' | 'food' | 'stitch';
 
 export function OperationsHeroPreview() {
-  const [activeTab, setActiveTab] = useState<PreviewTab>('food');
+  const [activeTab, setActiveTab] = useState<PreviewTab>('gtm');
 
   return (
     <div className="bg-white border border-[#E5E5E0] rounded-lg shadow-[0_12px_36px_-12px_rgba(23,23,23,0.1)] overflow-hidden">
       <div className="bg-[#F7F7F5] border-b border-[#E5E5E0] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 bg-white p-1 rounded-md border border-[#E5E5E0]">
+          <button
+            type="button"
+            onClick={() => setActiveTab('gtm')}
+            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              activeTab === 'gtm'
+                ? 'bg-[#171717] text-white'
+                : 'text-[#525252] hover:text-[#171717]'
+            }`}
+          >
+            GTM Engine
+          </button>
           <button
             type="button"
             onClick={() => setActiveTab('food')}
@@ -32,17 +43,6 @@ export function OperationsHeroPreview() {
             }`}
           >
             Stitch Manager
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('gtm')}
-            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              activeTab === 'gtm'
-                ? 'bg-[#171717] text-white'
-                : 'text-[#525252] hover:text-[#171717]'
-            }`}
-          >
-            GTM Engine
           </button>
         </div>
 
