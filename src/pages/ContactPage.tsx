@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MapPin, Copy, Check, ExternalLink } from 'lucide-react';
 import { useRouter } from '../lib/router';
 import { BRAND } from '../data/siteContent';
+import { LinkedInIcon } from '../components/LinkedInIcon';
 
 interface FormState {
   name: string;
@@ -186,6 +187,23 @@ export function ContactPage() {
                       <div className="text-xs text-[#737373]">Email</div>
                       <div className="text-base font-semibold text-[#171717] group-hover:text-[#F26A21] transition-colors break-all">
                         {BRAND.email}
+                      </div>
+                    </div>
+                  </a>
+
+                  <a
+                    href={BRAND.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3.5 group"
+                  >
+                    <div className="w-9 h-9 rounded-md bg-[#F7F7F5] border border-[#E5E5E0] flex items-center justify-center shrink-0 group-hover:border-[#F26A21] transition-colors">
+                      <LinkedInIcon className="w-4 h-4 text-[#F26A21]" />
+                    </div>
+                    <div>
+                      <div className="text-xs text-[#737373]">LinkedIn</div>
+                      <div className="text-base font-semibold text-[#171717] group-hover:text-[#F26A21] transition-colors">
+                        HaTu Labs Company Page
                       </div>
                     </div>
                   </a>

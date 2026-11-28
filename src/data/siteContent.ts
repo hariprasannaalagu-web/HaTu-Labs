@@ -10,6 +10,7 @@ export const BRAND = {
   phoneHref: 'tel:+918148272436',
   email: 'hari@hatulabs.com',
   emailHref: 'mailto:hari@hatulabs.com',
+  linkedin: 'https://www.linkedin.com/company/hatu-labs/home/',
   locations: [
     {
       city: 'Madurai',

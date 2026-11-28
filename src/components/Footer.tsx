@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from '../lib/router';
 import { BRAND } from '../data/siteContent';
 import { BrandMark } from './BrandMark';
+import { LinkedInIcon } from './LinkedInIcon';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -20,6 +21,18 @@ export function Footer() {
             <div className="pt-2 text-xs text-[#A3A3A3] space-y-1">
               <div>Madurai, Tamil Nadu, India</div>
               <div>Hyderabad, Telangana, India</div>
+            </div>
+            <div className="pt-1">
+              <a
+                href={BRAND.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="HaTu Labs on LinkedIn"
+                className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#E5E5E5] bg-[#202020] border border-[#303030] hover:border-[#F26A21] hover:text-white rounded-md transition-colors"
+              >
+                <LinkedInIcon className="w-3.5 h-3.5 text-[#F26A21]" />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </div>
 
@@ -130,6 +143,17 @@ export function Footer() {
                   className="text-[#E5E5E5] hover:text-[#F26A21] transition-colors tabular-nums"
                 >
                   {BRAND.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BRAND.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#E5E5E5] hover:text-[#F26A21] transition-colors"
+                >
+                  <LinkedInIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>LinkedIn</span>
                 </a>
               </li>
             </ul>
