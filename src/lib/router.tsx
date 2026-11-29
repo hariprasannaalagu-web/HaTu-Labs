@@ -48,8 +48,10 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const onPopState = () => {
+      const nextPathname = normalizePath(window.location.pathname);
+      updateDocumentMeta(nextPathname);
       setLocationState({
-        pathname: normalizePath(window.location.pathname),
+        pathname: nextPathname,
         search: window.location.search,
       });
     };
@@ -63,8 +65,14 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     const nextPathname = normalizePath(rawPath || '/');
     const nextSearch = rawQuery ? `?${rawQuery}` : '';
     const nextUrl = `${nextPathname}${nextSearch}${hash ? `#${hash}` : ''}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
-    window.history.pushState(null, '', nextUrl);
+    updateDocumentMeta(nextPathname);
+
+    if (nextUrl !== currentUrl) {
+      window.history.pushState(null, '', nextUrl);
+    }
+
     setLocationState({
       pathname: nextPathname,
       search: nextSearch,
